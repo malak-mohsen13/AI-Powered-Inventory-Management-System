@@ -45,7 +45,7 @@ The assistant:
 - `Services/` – AI integration and service logic.
 - `ViewModels/` – View models.
 - `Views/` – MVC views and user interface.
-- `wwwroot/` – Static files such as CSS and JavaScript.
+- `wwwroot/` – Static files such as CSS, images, and other frontend assets.
 - `Properties/` – Application launch settings.
 
 ## Setup and Run
