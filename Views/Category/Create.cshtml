@@ -1,0 +1,40 @@
+﻿
+@using ProjectITI.ViewModels
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+@model AddCategoryViewModel
+
+<h1>Create Category</h1>
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <input type="submit" value="Create" class="btn btn-dark" />
+    <a asp-action="GetAll" class="btn btn-primary"> Back to List </a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+
+
+

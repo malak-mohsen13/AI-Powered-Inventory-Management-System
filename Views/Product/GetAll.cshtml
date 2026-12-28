@@ -1,0 +1,43 @@
+﻿@using ProjectITI.ViewModels
+@model IEnumerable<GetAllprodViewModel>
+
+@{
+    ViewData["Title"] = "GetAll";
+}
+
+<h1>GetAll Products</h1>
+<a asp-action="Create" class="btn btn-primary"> Add Product </a>
+
+<table class="table table-striped">
+    <tr>
+        <th scope="col">@Html.DisplayNameFor(p => p.ProductId)</th>
+        <th scope="col">@Html.DisplayNameFor(p => p.Title)</th>
+        <th scope="col">@Html.DisplayNameFor(p => p.Price)</th>
+        <th scope="col">@Html.DisplayNameFor(p => p.Description)</th>
+        <th scope="col">@Html.DisplayNameFor(p => p.Quantity)</th>
+        <th scope="col">@Html.DisplayNameFor(p => p.CategoryName)</th>
+    </tr>
+
+
+      @foreach (var product in Model)
+     {
+        <tr>
+            <td>@product.ProductId</td>
+            <td>@product.Title</td>
+            <td>@product.Price</td>
+            <td>@product.Description</td>
+            <td>@product.Quantity</td>
+            <td>@product.CategoryName</td>
+            <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = product.ProductId }, new { @class = "btn btn-primary" })
+
+                    <a asp-action="Details" asp-route-id="@product.ProductId" class="btn btn-success"> Details</a>
+
+                    <a asp-action="Delete" asp-route-id="@product.ProductId" class="btn btn-danger"
+                       onclick="return confirm('are you delete @product.Title');"> Delete</a>
+            </td>
+         </tr>
+ 
+       }
+
+    </table>

@@ -1,0 +1,36 @@
+﻿@using ProjectITI.ViewModels
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+@model EditCategoryViewModel
+
+<h1>Edit Category</h1>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="CategoryId" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <input type="submit" value="Edit" class="btn btn-dark" />
+    <a asp-action="GetAll" class="btn btn-primary"> Back to List </a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

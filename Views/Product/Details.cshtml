@@ -1,0 +1,24 @@
+﻿@using ProjectITI.ViewModels
+
+@model DetailsProductViewModel
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Product Details</h5>
+
+        <h3>@Html.DisplayNameFor(p => p.ProductId): @Model.ProductId</h3>
+        <h3>@Html.DisplayNameFor(p => p.Title): @Model.Title</h3>
+        <h3>@Html.DisplayNameFor(p => p.Price): @Model.Price</h3>
+        <h3>@Html.DisplayNameFor(p => p.Description): @Model.Description</h3>
+        <h3>@Html.DisplayNameFor(p => p.Quantity): @Model.Quantity</h3>
+        <h3>@Html.DisplayNameFor(p => p.CategoryName): @Model.CategoryName</h3>
+
+        <a asp-action="GetAll" class="btn btn-primary">
+            Back to list
+        </a>
+    </div>
+</div> 

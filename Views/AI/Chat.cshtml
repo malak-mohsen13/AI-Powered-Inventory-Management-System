@@ -1,0 +1,46 @@
+﻿@using ProjectITI.ViewModels
+@model AIChatViewModel
+
+@{
+    ViewData["Title"] = "AI Product Assistant";
+}
+
+<h1>AI Product Assistant</h1>
+
+<form asp-action="Chat" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Question" class="form-label"> Ask about our products </label>
+
+        <input asp-for="Question" class="form-control" placeholder="Example: What products do you have in Electronics?" />
+
+        <span asp-validation-for="Question" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary"> Ask AI </button>
+
+</form>
+
+   @if (!string.IsNullOrEmpty(Model?.Answer))
+  {
+      <div class="card mt-4">
+          <div class="card-body">
+    
+              <h4>AI Answer</h4>
+    
+              <p>
+                  @Model.Answer
+              </p>
+    
+          </div>
+      </div>
+  }
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+
+

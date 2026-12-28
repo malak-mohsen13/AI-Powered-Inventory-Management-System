@@ -1,0 +1,41 @@
+﻿@using ProjectITI.ViewModels
+@model IEnumerable<GetAllCategoryViewModel>
+
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+
+<h1>Categories</h1>
+
+<a asp-action="Create" class="btn btn-primary">
+    Add Category
+</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th scope="col">@Html.DisplayNameFor(c => c.CategoryId)</th>
+        <th scope="col">@Html.DisplayNameFor(c => c.Name)</th>
+        <th scope="col">@Html.DisplayNameFor(c => c.Description)</th>
+        <th scope="col">Actions</th>
+    </tr>
+
+    @foreach (var category in Model)
+    {
+        <tr>
+            <td>@category.CategoryId</td>
+            <td>@category.Name</td>
+            <td>@category.Description</td>
+
+            <td>
+                @Html.ActionLink( "Edit", "Edit", new { id = category.CategoryId }, new { @class = "btn btn-primary" } )
+                <a asp-action="Details" asp-route-id="@category.CategoryId" class="btn btn-success"> Details </a>
+                <a asp-action="Delete" asp-route-id="@category.CategoryId" class="btn btn-danger" 
+                onclick="return confirm('Are you sure you want to delete @category.Name?');"> Delete </a>
+            </td>
+        </tr>
+    }
+
+</table>
